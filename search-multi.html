@@ -23,9 +23,6 @@
     --radius-lg: 18px;
     --radius-md: 12px;
   }
-
-  /* Светлая тема — тот же каркас, инвертированная поверхность,
-     акцент остаётся бирюзовым для узнаваемости бренда. */
   [data-theme="light"]{
     --bg: #F5F6FA;
     --surface: #FFFFFF;
@@ -41,9 +38,6 @@
     --accent-ink: #FFFFFF;
     --warn: #B5730E;
   }
-
-  /* Красная тема — тёмная база, но акцент и подсветка выкручены в красный,
-     чтобы тема реально ощущалась другой, а не перекрашенной дефолтной. */
   [data-theme="red"]{
     --bg: #150808;
     --surface: #1E0D0D;
@@ -66,196 +60,143 @@
     -webkit-font-smoothing: antialiased;
     transition: background-color .2s ease, color .2s ease;
   }
-  .app{ max-width: 480px; margin: 0 auto; padding: 0 0 30px; }
+  button, input{ font-family: inherit; }
+  .app{ max-width: 560px; margin: 0 auto; padding: 0 0 34px; }
 
-  /* ---- переключатель темы + выбор цвета фона ---- */
-  .theme-card{
-    margin: 14px 18px 0;
-    background: var(--surface);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-lg);
-    padding: 14px 16px;
-  }
-  .theme-card-head{
+  /* ---------- верхняя навигация ---------- */
+  .topnav{
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 11px;
+    padding: 14px 16px; border-bottom: 1px solid var(--border-soft);
+    gap: 10px; flex-wrap: wrap;
   }
-  .theme-card-head span{ font-size: 12.5px; color: var(--text-muted); }
+  .nav-left{ display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--text-secondary); cursor: pointer; }
+  .nav-tabs{ display: flex; gap: 18px; }
+  .nav-tab{ font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+  .nav-tab.active{ color: var(--accent); }
+  .nav-right{ display: flex; align-items: center; gap: 10px; }
+  .theme-dot{
+    width: 20px; height: 20px; border-radius: 50%; cursor: pointer;
+    border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.15);
+  }
+  .theme-dot[data-t="dark"]{ background: #0A0C12; }
+  .theme-dot[data-t="light"]{ background: #F5F6FA; }
+  .theme-dot[data-t="red"]{ background: #150808; box-shadow: inset 0 0 0 2px #FF5C5C; }
+  .theme-dot.active{ border-color: var(--accent); }
+  .bg-dot-wrap input[type="color"]{
+    -webkit-appearance: none; appearance: none; width: 20px; height: 20px;
+    border: none; border-radius: 50%; padding: 0; background: none; cursor: pointer;
+  }
+  .bg-dot-wrap input[type="color"]::-webkit-color-swatch-wrapper{ padding: 0; }
+  .bg-dot-wrap input[type="color"]::-webkit-color-swatch{ border: 1px solid var(--border); border-radius: 50%; }
+  .lang-label{ font-size: 13px; color: var(--text-muted); }
 
-  .theme-switch{
-    display: flex; gap: 8px;
-  }
-  .theme-opt{
-    flex: 1; display: flex; flex-direction: column; align-items: center; gap: 5px;
-    padding: 9px 4px; border-radius: var(--radius-md);
-    border: 1px solid var(--border); background: var(--surface-2);
-    cursor: pointer; font-size: 11.5px; color: var(--text-secondary);
-    transition: border-color .15s ease, color .15s ease;
-  }
-  .theme-opt .swatch{
-    width: 22px; height: 22px; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.15);
-  }
-  .theme-opt[data-t="dark"] .swatch{ background: #0A0C12; }
-  .theme-opt[data-t="light"] .swatch{ background: #F5F6FA; border-color: #DCDFEA; }
-  .theme-opt[data-t="red"] .swatch{ background: #150808; box-shadow: inset 0 0 0 2px #FF5C5C33; }
-  .theme-opt.active{ border-color: var(--accent); color: var(--text); }
+  /* ---------- основная панель ---------- */
+  .panel{ margin: 16px; background: var(--surface); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 18px; }
+  .panel-head{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .panel-head h2{ font-size: 19px; font-weight: 700; }
 
-  .bg-row{
-    display: flex; align-items: center; justify-content: space-between;
-    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-soft);
-  }
-  .bg-row .label{ font-size: 12.5px; color: var(--text-secondary); }
-  .bg-picker{
-    display: flex; align-items: center; gap: 8px;
-  }
-  .bg-picker input[type="color"]{
-    -webkit-appearance: none; appearance: none;
-    width: 30px; height: 30px; border: 1px solid var(--border);
-    border-radius: 50%; padding: 0; background: none; cursor: pointer; overflow: hidden;
-  }
-  .bg-picker input[type="color"]::-webkit-color-swatch-wrapper{ padding: 0; }
-  .bg-picker input[type="color"]::-webkit-color-swatch{ border: none; border-radius: 50%; }
-  .bg-reset{
-    font-size: 11.5px; color: var(--text-muted); background: none; border: none;
-    text-decoration: underline; cursor: pointer; padding: 4px 0;
-  }
+  .gift-block{ margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-soft); }
+  .gift-block:first-of-type{ border-top: none; padding-top: 4px; }
+  .gift-block-head{ display: flex; align-items: center; justify-content: space-between; margin-bottom: 2px; }
+  .gift-block-head .badge{ font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+  .remove-gift{ font-size: 12px; color: var(--text-muted); background: none; border: none; cursor: pointer; text-decoration: underline; }
 
-  .topbar{ padding: 16px 18px 0; }
-  .topbar h1{ font-size: 17px; font-weight: 600; }
-  .topbar p{ font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
-
-  .search-card{
-    margin: 14px 18px 0;
-    background: var(--surface);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-lg);
-    padding: 16px;
-  }
-
-  .chip-input-wrap{
-    display: flex; flex-wrap: wrap; gap: 7px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: var(--radius-md); padding: 9px;
-  }
-
-  .gift-chip{
-    display: flex; align-items: center; gap: 6px;
-    background: var(--accent-dim); border: 1px solid var(--accent);
-    color: var(--accent); font-size: 12.5px; font-weight: 500;
-    padding: 6px 8px 6px 10px; border-radius: 20px;
-  }
-  .gift-chip .x{ cursor: pointer; font-size: 13px; opacity: 0.8; }
-
-  .chip-input-wrap input{
-    flex: 1; min-width: 100px; background: none; border: none; outline: none;
-    color: var(--text); font-size: 13.5px; padding: 6px 4px;
-  }
-  .chip-input-wrap input::placeholder{ color: var(--text-muted); }
-
-  .suggest-list{
-    margin-top: 8px;
-    background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: var(--radius-md); overflow: hidden;
-    display: none;
-  }
-  .suggest-list.show{ display: block; }
-  .suggest-row{
-    display: flex; align-items: center; gap: 10px;
-    padding: 10px 12px; cursor: pointer; border-bottom: 1px solid var(--border-soft);
-    font-size: 13.5px;
-  }
-  .suggest-row:last-child{ border-bottom: none; }
-  .suggest-row:hover{ background: var(--surface-3); }
-  .suggest-row .ico{
-    width: 26px; height: 26px; border-radius: 7px; background: var(--surface-3);
-    display: flex; align-items: center; justify-content: center; font-size: 14px;
-  }
-
-  .limit-note{
-    margin-top: 9px; font-size: 11.5px; color: var(--text-muted); line-height: 1.5;
-  }
-  .limit-note.warn{ color: var(--warn); }
-
-  /* per-gift filter block */
-  .gift-block{
-    margin: 14px 18px 0;
-    background: var(--surface);
-    border: 1px solid var(--border-soft);
-    border-radius: var(--radius-lg);
-    padding: 16px;
-  }
-  .gift-block-head{
-    display: flex; align-items: center; gap: 9px; margin-bottom: 14px;
-  }
-  .gift-block-head .ico{
-    width: 30px; height: 30px; border-radius: 8px; background: var(--surface-2);
-    display: flex; align-items: center; justify-content: center; font-size: 15px;
-  }
-  .gift-block-head h3{ font-size: 14.5px; font-weight: 600; }
-
-  .field{ margin-bottom: 12px; }
-  .field:last-child{ margin-bottom: 0; }
+  .field{ margin-top: 12px; }
   .field label{ display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
-  select{
-    width: 100%; background: var(--surface-2); border: 1px solid var(--border);
-    border-radius: var(--radius-md); color: var(--text); font-size: 13.5px;
-    padding: 10px 12px; appearance: none;
-  }
+  .field-wrap{ position: relative; }
 
-  .footer-actions{
-    display: flex; gap: 10px; margin: 18px 18px 0;
+  .picker-btn{
+    width: 100%; display: flex; align-items: center; gap: 10px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 8px 12px; color: var(--text);
+    cursor: pointer; text-align: left; font-size: 13.5px;
   }
-  .btn{ flex: 1; border: none; border-radius: var(--radius-md); padding: 14px; font-size: 14.5px; font-weight: 600; }
+  .picker-btn:disabled{ opacity: 0.5; cursor: not-allowed; }
+  .picker-thumb{
+    width: 34px; height: 34px; border-radius: 9px; background: var(--surface-3);
+    display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0;
+  }
+  .picker-thumb img{ width: 100%; height: 100%; object-fit: contain; }
+  .picker-thumb.color-thumb{ border-radius: 50%; }
+  .picker-thumb svg{ width: 18px; height: 18px; opacity: 0.5; }
+  .picker-label{ flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .picker-chev{ color: var(--text-muted); font-size: 11px; }
+
+  .picker-dropdown{
+    position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 6px);
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius-md); max-height: 280px; overflow: hidden;
+    display: none; flex-direction: column;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  .picker-dropdown.show{ display: flex; }
+  .picker-search{
+    border: none; border-bottom: 1px solid var(--border); background: none; color: var(--text);
+    padding: 10px 12px; font-size: 13px; outline: none;
+  }
+  .picker-list{ overflow-y: auto; }
+  .picker-row{
+    display: flex; align-items: center; gap: 10px; padding: 9px 12px;
+    cursor: pointer; font-size: 13px;
+  }
+  .picker-row:hover{ background: var(--surface-3); }
+  .picker-row .picker-thumb{ width: 28px; height: 28px; }
+  .picker-empty{ padding: 14px 12px; font-size: 12.5px; color: var(--text-muted); }
+
+  .add-gift-btn{
+    width: 100%; margin-top: 16px; padding: 12px; border-radius: var(--radius-md);
+    border: 1px dashed var(--border); background: none; color: var(--accent);
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+  }
+  .add-gift-btn:disabled{ opacity: 0.4; cursor: not-allowed; }
+
+  .footer-actions{ display: flex; gap: 10px; margin-top: 18px; }
+  .btn{ flex: 1; border: none; border-radius: var(--radius-md); padding: 14px; font-size: 14.5px; font-weight: 600; cursor: pointer; }
+  .btn-reset{ background: var(--surface-2); color: var(--text-secondary); border: 1px solid var(--border); }
   .btn-find{ background: var(--accent); color: var(--accent-ink); }
 
-  .attribution{
-    text-align: center; font-size: 11px; color: var(--text-muted);
-    margin: 20px 18px 0;
+  .catalog-warning{
+    margin: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+    background: var(--surface-2); border: 1px solid var(--border);
+    font-size: 12.5px; color: var(--text-secondary); line-height: 1.6;
   }
+  .catalog-warning b{ color: var(--warn); }
+
+  .attribution{ text-align: center; font-size: 11px; color: var(--text-muted); margin: 20px 18px 0; }
   .attribution a{ color: var(--accent); text-decoration: none; }
+
+  .result-line{ font-size: 13px; color: var(--text-secondary); margin-top: 10px; }
 </style>
 </head>
 <body>
 
 <div class="app">
 
-  <div class="topbar">
-    <h1>Поиск подарков</h1>
-    <p>Добавь один или несколько подарков — до 4 за раз</p>
-  </div>
-
-  <div class="theme-card">
-    <div class="theme-card-head"><span>Оформление</span></div>
-    <div class="theme-switch" id="themeSwitch">
-      <div class="theme-opt" data-t="dark"><div class="swatch"></div>Тёмная</div>
-      <div class="theme-opt" data-t="light"><div class="swatch"></div>Светлая</div>
-      <div class="theme-opt" data-t="red"><div class="swatch"></div>Красная</div>
-    </div>
-    <div class="bg-row">
-      <span class="label">Свой цвет фона</span>
-      <div class="bg-picker">
-        <button class="bg-reset" id="bgReset">сбросить</button>
+  <nav class="topnav">
+    <div class="nav-left" id="closeBtn">✕ Закрыть</div>
+    <div class="nav-tabs"><div class="nav-tab active">🔍 Поиск</div></div>
+    <div class="nav-right">
+      <div class="theme-dot" data-t="dark" title="Тёмная тема"></div>
+      <div class="theme-dot" data-t="light" title="Светлая тема"></div>
+      <div class="theme-dot" data-t="red" title="Красная тема"></div>
+      <div class="bg-dot-wrap" title="Свой цвет фона">
         <input type="color" id="bgColorPicker" value="#0A0C12">
       </div>
+      <span class="lang-label">Русский</span>
+    </div>
+  </nav>
+
+  <div class="panel">
+    <div class="panel-head"><h2>Поиск NFT</h2></div>
+    <div id="giftBlocksContainer"></div>
+    <button class="add-gift-btn" id="addGiftBtn">+ Добавить подарок</button>
+    <div class="footer-actions">
+      <button class="btn btn-reset" id="resetBtn">✕ Сбросить</button>
+      <button class="btn btn-find" id="findBtn">🔍 Найти</button>
     </div>
   </div>
 
-  <div class="search-card">
-    <div class="chip-input-wrap" id="chipWrap">
-      <input type="text" id="giftInput" placeholder="Введи название подарка…">
-    </div>
-    <div class="suggest-list" id="suggestList"></div>
-    <div class="limit-note" id="limitNote">
-      Можно выбрать до 4 подарков одновременно — для каждого появится свой набор фона/узора.
-    </div>
-  </div>
-
-  <div id="giftBlocks"></div>
-
-  <div class="footer-actions">
-    <button class="btn btn-find" id="findBtn">Найти</button>
-  </div>
+  <div id="catalogWarning"></div>
 
   <p class="attribution">thanks to <a href="https://t.me/GiftChanges" target="_blank">@GiftChanges</a> for the gift model data</p>
 
@@ -265,210 +206,269 @@
 const tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
 if (tg) { tg.ready(); tg.expand(); }
 
-/* ---------- тема + свой цвет фона ---------- */
+document.getElementById('closeBtn').addEventListener('click', () => { if (tg) tg.close(); });
+
+/* ============ ТЕМА + СВОЙ ЦВЕТ ФОНА (в шапке) ============ */
 const THEME_KEY = 'gp_theme';
 const BG_KEY = 'gp_custom_bg';
 const root = document.documentElement;
-const themeSwitch = document.getElementById('themeSwitch');
-const bgPicker = document.getElementById('bgColorPicker');
-const bgReset = document.getElementById('bgReset');
-
 const HEADER_COLORS = { dark: '#0A0C12', light: '#F5F6FA', red: '#150808' };
+const bgPicker = document.getElementById('bgColorPicker');
+const themeDots = document.querySelectorAll('.theme-dot');
 
 function applyTheme(theme, { persist = true } = {}){
   root.setAttribute('data-theme', theme);
-  themeSwitch.querySelectorAll('.theme-opt').forEach(el => {
-    el.classList.toggle('active', el.dataset.t === theme);
-  });
+  themeDots.forEach(d => d.classList.toggle('active', d.dataset.t === theme));
   if (persist) localStorage.setItem(THEME_KEY, theme);
-
-  // если сейчас нет собственного цвета фона — синхронизируем шапку Telegram с темой
   const customBg = localStorage.getItem(BG_KEY);
-  if (tg && !customBg) {
-    tg.setHeaderColor(HEADER_COLORS[theme] || HEADER_COLORS.dark);
-    tg.setBackgroundColor(HEADER_COLORS[theme] || HEADER_COLORS.dark);
-  }
+  if (tg && !customBg) { tg.setHeaderColor(HEADER_COLORS[theme] || HEADER_COLORS.dark); tg.setBackgroundColor(HEADER_COLORS[theme] || HEADER_COLORS.dark); }
   bgPicker.value = customBg || HEADER_COLORS[theme] || '#0A0C12';
 }
-
 function applyCustomBg(hex){
   root.style.setProperty('--bg', hex);
   localStorage.setItem(BG_KEY, hex);
   if (tg) { tg.setHeaderColor(hex); tg.setBackgroundColor(hex); }
 }
-
-function resetCustomBg(){
-  localStorage.removeItem(BG_KEY);
-  root.style.removeProperty('--bg');
-  applyTheme(root.getAttribute('data-theme'), { persist: false });
-}
-
-themeSwitch.querySelectorAll('.theme-opt').forEach(el => {
-  el.addEventListener('click', () => applyTheme(el.dataset.t));
-});
+themeDots.forEach(d => d.addEventListener('click', () => applyTheme(d.dataset.t)));
 bgPicker.addEventListener('input', () => applyCustomBg(bgPicker.value));
-bgReset.addEventListener('click', resetCustomBg);
 
-// стартовая тема: сохранённая -> тема Telegram-клиента -> тёмная по умолчанию
 const savedTheme = localStorage.getItem(THEME_KEY);
-const initialTheme = savedTheme || (tg && tg.colorScheme === 'light' ? 'light' : 'dark');
-applyTheme(initialTheme, { persist: false });
-
+applyTheme(savedTheme || (tg && tg.colorScheme === 'light' ? 'light' : 'dark'), { persist: false });
 const savedBg = localStorage.getItem(BG_KEY);
 if (savedBg) applyCustomBg(savedBg);
 
+/* ============ КАТАЛОГ ============ */
+// Реальные данные (все подарки/модели/фоны/узоры с картинками) грузятся из
+// gift_catalog.json — файла, который генерирует build_database.py, реально
+// обращаясь к api.changes.tg. Положи gift_catalog.json рядом с этим HTML.
+let CATALOG = {};
 const MAX_GIFTS = 4;
+let selections = [ emptySelection() ];
 
-// В проде этот список приходит из вашей базы (см. build_database.py -> gifts.db),
-// здесь — сокращённый пример для демонстрации поведения интерфейса.
-const ALL_GIFTS = [
-  { name: "Toy Bear", icon: "🧸" },
-  { name: "Hex Pot", icon: "🪄" },
-  { name: "Plush Pepe", icon: "🐸" },
-  { name: "Khabib's Papakha", icon: "🧢" },
-  { name: "Money Pot", icon: "🪙" },
-  { name: "Jingle Bells", icon: "🔔" },
-  { name: "Desk Calendar", icon: "📅" },
-  { name: "Kissed Frog", icon: "🐸" },
-  { name: "Magic Potion", icon: "🧪" },
-  { name: "Precious Peach", icon: "🍑" },
-  { name: "Vintage Cigar", icon: "🚬" }
-];
+function emptySelection(){ return { gift: null, model: null, backdrop: null, pattern: null }; }
 
-// Заглушка вариантов фона/узора — в проде читается из gift_catalog.json
-// (build_database.py -> export_catalog_json), отдельно по каждому подарку.
-const MOCK_BACKDROPS = ["Aurora", "Midnight", "Amber", "Aquamarine", "Rose"];
-const MOCK_PATTERNS = ["Frost", "Sparkle", "Clover", "Star", "Acorn"];
-
-let selected = [];
-
-function renderChips(){
-  const wrap = document.getElementById('chipWrap');
-  wrap.querySelectorAll('.gift-chip').forEach(c => c.remove());
-  const input = document.getElementById('giftInput');
-  selected.forEach(g => {
-    const chip = document.createElement('div');
-    chip.className = 'gift-chip';
-    chip.innerHTML = `${g.icon} ${g.name} <span class="x" data-name="${g.name}">✕</span>`;
-    wrap.insertBefore(chip, input);
-  });
-  wrap.querySelectorAll('.x').forEach(x => {
-    x.addEventListener('click', () => {
-      selected = selected.filter(g => g.name !== x.dataset.name);
-      renderAll();
-    });
-  });
+function giftThumbUrl(giftName){
+  const g = CATALOG[giftName];
+  if (!g || !g.models || !g.models.length) return null;
+  return g.models[0].image || null;
 }
 
-function renderLimitNote(){
-  const note = document.getElementById('limitNote');
-  if (selected.length >= MAX_GIFTS){
-    note.textContent = `Достигнут лимит: ${MAX_GIFTS} подарка за один поиск. Убери один, чтобы добавить другой — так запрос не разрастается до бесконечности комбинаций.`;
-    note.classList.add('warn');
-  } else {
-    note.textContent = `Можно выбрать до ${MAX_GIFTS} подарков одновременно — для каждого появится свой набор фона/узора. Сейчас выбрано: ${selected.length}.`;
-    note.classList.remove('warn');
-  }
+// Название поля с реальным цветом фона неизвестно нам заранее (см. build_database.py) —
+// если оно есть в каталоге, используем его. Если нет — генерируем стабильный цвет
+// по названию, просто чтобы кружок не был пустым (это НЕ настоящий цвет из Telegram).
+function hashColor(str){
+  let h = 0;
+  for (let i = 0; i < str.length; i++) h = str.charCodeAt(i) + ((h << 5) - h);
+  const hue = Math.abs(h) % 360;
+  return `hsl(${hue}, 55%, 45%)`;
+}
+function backdropColor(giftName, backdropName){
+  const g = CATALOG[giftName];
+  const found = g && g.backdrops && g.backdrops.find(b => b.name === backdropName);
+  const raw = found && found.color;
+  if (!raw) return hashColor(backdropName);
+
+  // color может быть простой hex-строкой ("#AABBCC") или JSON-объектом/массивом
+  // с несколькими цветами градиента — build_database.py сохраняет такие как JSON-текст.
+  if (typeof raw === 'string' && raw.trim().startsWith('#')) return raw;
+  try {
+    const parsed = JSON.parse(raw);
+    const values = Array.isArray(parsed) ? parsed : Object.values(parsed);
+    const hexValues = values.filter(v => typeof v === 'string');
+    if (hexValues.length >= 2) return `linear-gradient(135deg, ${hexValues.join(', ')})`;
+    if (hexValues.length === 1) return hexValues[0];
+  } catch (e) { /* не JSON и не hex — просто игнорируем и используем заглушку */ }
+  return hashColor(backdropName);
 }
 
-function renderGiftBlocks(){
-  const container = document.getElementById('giftBlocks');
-  container.innerHTML = '';
-
-  if (selected.length === 0) return;
-
-  // Один подарок — компактный единственный блок фильтров (как раньше).
-  // Два и больше — блок повторяется под каждый подарок отдельно,
-  // потому что у разных подарков разные наборы фонов/узоров.
-  selected.forEach(g => {
-    const block = document.createElement('div');
-    block.className = 'gift-block';
-    block.innerHTML = `
-      <div class="gift-block-head">
-        <div class="ico">${g.icon}</div>
-        <h3>${g.name}</h3>
-      </div>
-      <div class="field">
-        <label>Фон</label>
-        <select>
-          <option>Все фоны</option>
-          ${MOCK_BACKDROPS.map(b => `<option>${b}</option>`).join('')}
-        </select>
-      </div>
-      <div class="field">
-        <label>Узор</label>
-        <select>
-          <option>Все узоры</option>
-          ${MOCK_PATTERNS.map(p => `<option>${p}</option>`).join('')}
-        </select>
-      </div>
-    `;
-    container.appendChild(block);
-  });
+function placeholderSvg(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="13" rx="2"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-6-3-6 0s4.5 3 6 0c1.5 3 6 3 6 0s-4.5-3-6 0z"/></svg>`;
 }
+
+/* ============ РЕНДЕР ============ */
+const container = document.getElementById('giftBlocksContainer');
+const addGiftBtn = document.getElementById('addGiftBtn');
 
 function renderAll(){
-  renderChips();
-  renderLimitNote();
-  renderGiftBlocks();
+  container.innerHTML = '';
+  selections.forEach((sel, idx) => container.appendChild(renderBlock(sel, idx)));
+  addGiftBtn.disabled = selections.length >= MAX_GIFTS || selections.length >= Object.keys(CATALOG).length;
+  addGiftBtn.textContent = addGiftBtn.disabled && selections.length >= MAX_GIFTS
+    ? `Достигнут лимит: ${MAX_GIFTS} подарка`
+    : '+ Добавить подарок';
 }
 
-const input = document.getElementById('giftInput');
-const suggestList = document.getElementById('suggestList');
+function renderBlock(sel, idx){
+  const block = document.createElement('div');
+  block.className = 'gift-block';
 
-input.addEventListener('input', () => {
-  const q = input.value.trim().toLowerCase();
-  suggestList.innerHTML = '';
-  if (!q || selected.length >= MAX_GIFTS){
-    suggestList.classList.remove('show');
-    return;
+  const head = document.createElement('div');
+  head.className = 'gift-block-head';
+  head.innerHTML = `<span class="badge">Подарок ${idx + 1}</span>`;
+  if (idx > 0){
+    const rm = document.createElement('button');
+    rm.className = 'remove-gift';
+    rm.textContent = 'Убрать';
+    rm.onclick = () => { selections.splice(idx, 1); renderAll(); };
+    head.appendChild(rm);
   }
-  const matches = ALL_GIFTS.filter(g =>
-    g.name.toLowerCase().includes(q) && !selected.find(s => s.name === g.name)
-  ).slice(0, 6);
+  block.appendChild(head);
 
-  if (!matches.length){ suggestList.classList.remove('show'); return; }
+  // --- Подарок ---
+  const giftOptions = Object.keys(CATALOG)
+    .filter(name => !selections.some((s, j) => j !== idx && s.gift === name))
+    .map(name => ({ value: name, label: name, thumb: giftThumbUrl(name) }));
+  block.appendChild(makeField({
+    label: 'Подарок', placeholder: 'Выбери подарок',
+    current: sel.gift, options: giftOptions, colorMode: false,
+    onSelect: (val) => {
+      sel.gift = val; sel.model = null; sel.backdrop = null; sel.pattern = null;
+      renderAll();
+    }
+  }));
 
-  matches.forEach(g => {
-    const row = document.createElement('div');
-    row.className = 'suggest-row';
-    row.innerHTML = `<div class="ico">${g.icon}</div><span>${g.name}</span>`;
-    row.onclick = () => {
-      if (selected.length < MAX_GIFTS){
-        selected.push(g);
-        input.value = '';
-        suggestList.classList.remove('show');
-        renderAll();
-      }
-    };
-    suggestList.appendChild(row);
+  const g = sel.gift ? CATALOG[sel.gift] : null;
+
+  // --- Модель ---
+  const modelOptions = (g?.models || []).map(m => ({ value: m.model, label: m.model, thumb: m.image }));
+  block.appendChild(makeField({
+    label: 'Модель', placeholder: sel.gift ? 'Выбери модель' : 'Сначала выбери подарок',
+    current: sel.model, options: modelOptions, disabled: !sel.gift, colorMode: false,
+    onSelect: (val) => { sel.model = val; renderAll(); }
+  }));
+
+  // --- Фон ---
+  const backdropOptions = (g?.backdrops || []).map(b => ({ value: b.name, label: b.name, color: backdropColor(sel.gift, b.name) }));
+  block.appendChild(makeField({
+    label: 'Фон', placeholder: sel.gift ? 'Выбери фон' : 'Сначала выбери подарок',
+    current: sel.backdrop, options: backdropOptions, disabled: !sel.gift, colorMode: true,
+    onSelect: (val) => { sel.backdrop = val; renderAll(); }
+  }));
+
+  // --- Узор ---
+  const patternOptions = (g?.patterns || []).map(p => ({ value: p.name, label: p.name, thumb: p.image }));
+  block.appendChild(makeField({
+    label: 'Узор', placeholder: sel.gift ? 'Выбери узор' : 'Сначала выбери подарок',
+    current: sel.pattern, options: patternOptions, disabled: !sel.gift, colorMode: false,
+    onSelect: (val) => { sel.pattern = val; renderAll(); }
+  }));
+
+  return block;
+}
+
+function thumbHtml(opt, colorMode){
+  if (colorMode){
+    return `<span class="picker-thumb color-thumb" style="background:${opt.color}"></span>`;
+  }
+  if (opt.thumb){
+    return `<span class="picker-thumb"><img src="${opt.thumb}" alt="" onerror="this.parentElement.innerHTML='${placeholderSvg().replace(/'/g, "\\'")}'"></span>`;
+  }
+  return `<span class="picker-thumb">${placeholderSvg()}</span>`;
+}
+
+function makeField({ label, placeholder, current, options, onSelect, disabled = false, colorMode = false }){
+  const field = document.createElement('div');
+  field.className = 'field';
+
+  const currentOpt = options.find(o => o.value === current);
+
+  field.innerHTML = `
+    <label>${label}</label>
+    <div class="field-wrap">
+      <button class="picker-btn" type="button" ${disabled ? 'disabled' : ''}>
+        ${currentOpt ? thumbHtml(currentOpt, colorMode) : `<span class="picker-thumb">${placeholderSvg()}</span>`}
+        <span class="picker-label">${currentOpt ? currentOpt.label : placeholder}</span>
+        <span class="picker-chev">▾</span>
+      </button>
+      <div class="picker-dropdown">
+        ${options.length > 5 ? '<input class="picker-search" placeholder="Поиск…">' : ''}
+        <div class="picker-list">
+          ${options.length
+            ? options.map(o => `<div class="picker-row" data-val="${o.value}">${thumbHtml(o, colorMode)}<span>${o.label}</span></div>`).join('')
+            : '<div class="picker-empty">Нет данных — проверь gift_catalog.json</div>'}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const btn = field.querySelector('.picker-btn');
+  const dropdown = field.querySelector('.picker-dropdown');
+  const search = field.querySelector('.picker-search');
+  const list = field.querySelector('.picker-list');
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    document.querySelectorAll('.picker-dropdown.show').forEach(d => { if (d !== dropdown) d.classList.remove('show'); });
+    dropdown.classList.toggle('show');
+    if (search) { search.value = ''; search.focus(); }
   });
-  suggestList.classList.add('show');
+
+  if (search){
+    search.addEventListener('input', () => {
+      const q = search.value.trim().toLowerCase();
+      list.querySelectorAll('.picker-row').forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+  }
+
+  list.querySelectorAll('.picker-row').forEach(row => {
+    row.addEventListener('click', () => {
+      dropdown.classList.remove('show');
+      onSelect(row.dataset.val);
+    });
+  });
+
+  return field;
+}
+
+document.addEventListener('click', () => {
+  document.querySelectorAll('.picker-dropdown.show').forEach(d => d.classList.remove('show'));
+});
+
+/* ============ Добавить подарок / Сбросить / Найти ============ */
+addGiftBtn.addEventListener('click', () => {
+  if (selections.length >= MAX_GIFTS) return;
+  selections.push(emptySelection());
+  renderAll();
+});
+
+document.getElementById('resetBtn').addEventListener('click', () => {
+  selections = [ emptySelection() ];
+  renderAll();
 });
 
 document.getElementById('findBtn').addEventListener('click', () => {
-  suggestList.classList.remove('show');
-  if (!selected.length) return;
-
-  // Собираем выбранные фон/узор по каждому подарку и отдаём боту.
-  const blocks = document.querySelectorAll('#giftBlocks .gift-block');
-  const payload = selected.map((g, i) => {
-    const selects = blocks[i].querySelectorAll('select');
-    return {
-      gift: g.name,
-      backdrop: selects[0] ? selects[0].value : null,
-      pattern: selects[1] ? selects[1].value : null
-    };
-  });
-
+  const payload = selections.filter(s => s.gift).map(s => ({
+    gift: s.gift, model: s.model, backdrop: s.backdrop, pattern: s.pattern
+  }));
+  if (!payload.length) return;
   if (tg) {
     tg.sendData(JSON.stringify({ type: 'search', filters: payload }));
   } else {
-    console.log('search payload', payload); // для отладки вне Telegram
+    console.log('search payload', payload);
   }
 });
 
-renderAll();
+/* ============ Загрузка каталога ============ */
+async function loadCatalog(){
+  try {
+    const res = await fetch('gift_catalog.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('not found');
+    CATALOG = await res.json();
+    document.getElementById('catalogWarning').innerHTML = '';
+  } catch (e) {
+    document.getElementById('catalogWarning').innerHTML = `
+      <div class="catalog-warning">
+        <b>Каталог не найден.</b> Положи файл <code>gift_catalog.json</code>
+        (его создаёт <code>build_database.py</code>) рядом с этой страницей —
+        тогда здесь появятся все подарки, модели, фоны и узоры с настоящими картинками.
+      </div>`;
+  }
+  renderAll();
+}
+
+loadCatalog();
 </script>
 
 </body>
